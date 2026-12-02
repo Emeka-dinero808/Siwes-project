@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McStack's QSR — Kiosk & Kitchen Display System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">M</div>
+      <div>
+        <h1>McStack's QSR</h1>
+        <span class="subtitle">Self-Order Kiosk &amp; Live Kitchen Display</span>
+      </div>
+    </div>
+
+    <nav class="mode-tabs" aria-label="View Mode">
+      <button class="tab-btn active" data-mode="split">Split View</button>
+      <button class="tab-btn" data-mode="kiosk">Customer Kiosk</button>
+      <button class="tab-btn" data-mode="kds">Kitchen Display (KDS)</button>
+    </nav>
+
+    <div class="topbar-status">
+      <span class="live-dot"></span>
+      <span id="clock">00:00:00</span>
+    </div>
+  </header>
+
+
+  <main id="workspace" class="workspace mode-split">
+  
+    <section id="kiosk-panel" class="panel kiosk-panel">
+      <div class="panel-header">
+        <h2>Customer Ordering Kiosk</h2>
+        <div class="category-bar" id="category-bar">
+          <button class="cat-btn active" data-cat="all">All</button>
+          <button class="cat-btn" data-cat="burgers">Burgers</button>
+          <button class="cat-btn" data-cat="sides">Sides</button>
+          <button class="cat-btn" data-cat="drinks">Drinks</button>
+          <button class="cat-btn" data-cat="combos">Combos</button>
+        </div>
+      </div>
+
+      <div class="kiosk-body">
+        <div class="menu-grid" id="menu-grid"></div>
+
+        <aside class="tray-sidebar">
+          <div class="tray-header">
+            <h3>Your Tray</h3>
+            <span id="tray-count" class="badge">0 items</span>
+          </div>
+          <div class="tray-items" id="tray-items">
+            <p class="empty-msg">Your tray is empty. Tap any item to customize &amp; add.</p>
+          </div>
+          <div class="tray-footer">
+            <div class="tray-row">
+              <span>Subtotal</span>
+              <span id="tray-subtotal">$0.00</span>
+            </div>
+            <div class="tray-row">
+              <span>Tax (7.5%)</span>
+              <span id="tray-tax">$0.00</span>
+            </div>
+            <div class="tray-row total">
+              <span>Total</span>
+              <span id="tray-total">$0.00</span>
+            </div>
+            <button id="place-order-btn" class="btn-primary full-width" disabled>
+              Place Order &amp; Send to Kitchen
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    
+    <section id="kds-panel" class="panel kds-panel">
+      <div class="panel-header kds-header">
+        <div>
+          <h2>Kitchen Display System (KDS)</h2>
+          <p class="kds-sub">Real-time order queue &amp; customer pickup board</p>
+        </div>
+        <div class="kds-stats">
+          <span class="stat-pill queued">Queued: <strong id="stat-queued">0</strong></span>
+          <span class="stat-pill preparing">Preparing: <strong id="stat-preparing">0</strong></span>
+          <span class="stat-pill ready">Ready: <strong id="stat-ready">0</strong></span>
+        </div>
+      </div>
+
+    
+      <div class="pickup-board">
+        <span class="pickup-label">NOW SERVING / READY FOR PICKUP:</span>
+        <div id="pickup-numbers" class="pickup-numbers">
+          <span class="pickup-empty">None yet</span>
+        </div>
+      </div>
+
+      
+      <div class="kds-columns">
+        <div class="kds-col">
+          <div class="col-header queued">Queued</div>
+          <div class="col-list" id="col-queued"></div>
+        </div>
+        <div class="kds-col">
+          <div class="col-header preparing">Preparing</div>
+          <div class="col-list" id="col-preparing"></div>
+        </div>
+        <div class="kds-col">
+          <div class="col-header ready">Ready for Pickup</div>
+          <div class="col-list" id="col-ready"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <div id="custom-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-item-name">Customize Item</h3>
+        <button id="modal-close" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <p id="modal-item-desc" class="modal-desc"></p>
+
+      <div class="modal-section">
+        <h4>Size / Meal Option</h4>
+        <div id="modal-sizes" class="option-group"></div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Add-ons &amp; Modifiers</h4>
+        <div id="modal-modifiers" class="option-group"></div>
+      </div>
+
+      <div class="modal-section qty-row">
+        <span>Quantity</span>
+        <div class="qty-controls">
+          <button id="qty-minus" class="qty-btn">-</button>
+          <span id="modal-qty">1</span>
+          <button id="qty-plus" class="qty-btn">+</button>
+        </div>
+      </div>
+
+      <button id="modal-add-btn" class="btn-primary full-width">
+        Add to Tray — <span id="modal-price">$0.00</span>
+      </button>
+    </div>
+  </div>
+
+  
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
